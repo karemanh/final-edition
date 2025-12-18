@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "mu-app-d2579",
+  "private_key_id": "3c314801ec6383a018225666584bb393ffdb21ff",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCFcEeuEzgrLa7x\n5++KAw1+uzN58Y+r3eP70kn5Osmr8w3rfRou9043gAeIMsfQtZdNLqz/+x/fZNbd\nwjc+jXPQKq/J3z7Fz8TsHDhut+GIA4UqiZwNcti+4SBZE77Dm1pXuM2yJ5jGxGMt\nXt9hZI7y3hWQLpEav+mYAYWZpWbrT/nQsj0IFEtkrzRZQdvBNlDdg9Hubw21jZTq\n5Ue55zNYFVZKMW+3ykSg9WWWKHA9cAOQrnFpq640V8hhkDv99krTThmfoWGxbPwU\nkz1JM1XN8F6u6hlK6nHG5filRI5Jb62fN67d6cGfurCf0Z0CTrDmB2Mvo8MX/k7j\nz0NCsHu7AgMBAAECggEAQpQst67QQj8HgJy8mKyAQcDu5MPB7zuF4uJgVXHfKSPb\nSKnBdDihtrBzUaIgr8LDTNfiqtBmbUS3rqsWfGgAppd94Wg5vmI1+6bzA09NQNuc\nyIYjrlQk0EysorVm49tyPr2vKFp4cIiRgZRKOaJ+brCfqrKJZQLnbxgnTGvKR9MF\nuo7VXznq8wEAFIOxeuNZpSgEDy1GjyrNQwpw74wF7waHgqWRVSOyzP3yPuAk7LIK\nW/guPGmbrDcCDckw+CoV2cGoK4QN00vZ9DDS6lq0qaZCCPXb5tNiFOpMDWqqqUbY\nHZ6st1e3z7jA2owRZNKbrbriASfhjUaLJjaErjTyJQKBgQC7SW0QrkH+GDcDZzSx\nmKAX8kF2Rt2w83gxTRZcEhwSgZo7/2Q0j+irvS12pK3/6VSU2TF9x8FrJv6DIBz1\nL+Gi5Lzac8qZ0vnCdOL6M5dTnm5fSwTTTOMDXsyQVHZTaaUtMccu8ETEHgXwUMn5\n5BMA7SCwO1gFDcaWf95nc9nJPwKBgQC2ZUHYtfEFYyRs8yIybNkXo2+Zbz6M9/+F\nDgSQaPyZWeB+exDnaaa7ge0SV8dn6u0235VURHGNSG2Gjs8veuMGV2hWbPArxjbm\n1014AJKCETv0iaawxs5PBbT+pNPBrQtVVnOd7KmYqdwcOJ3MmKYx98r7px+sCkWO\n8j+uM/uShQKBgFMV5e6qf9hLwcwesv++p/c3n9bq5VqlCENG4Y6C8jU7jcLkL/4p\ngZz+1fZ2ZELNrppCKHSWc7YnnG1rh602SrFLLIT1LYJEWEzuMeuxi4arGGfqDf/3\nchaCrdmxvrSOf5qnJKgsKzWd5CCSlqfniI62o/PKv+euDtWhcHcQrCNdAoGAFM8m\nnQfc8KVoAXoXu7MJbZX65IF5nHGq2E5KHQOtVf2YDDYULqKyIBBpsL8NBAEcgTcu\n/Uc1wU2zGTfv0VXu0slkIQAawpPBrcKAlyFRlb9LnNGbj+2Omhtnk+nQMveAJINR\ne4IFs2Ilt56J+k6sH2VK5j0h8unVF8LxmvlZSVUCgYAxUTuga737L+5QMw9/7aeo\nK9ecP/1Q7OBUr4TpcW8xyu/bg/3HTbmkqp1O1mY8SX5EIE+OsM/4E57qwXUUwW5B\nWLs8ra9SlB4EtkOrFbKYVMugetMJZl5ZDkKvdPzWDZLBUOjwFsIK6BZDB+UZBAHq\nUHytTSaBb//cCjWOjkKlRw==\n-----END PRIVATE KEY-----\n",
+  "client_email": "emergency-notifier@mu-app-d2579.iam.gserviceaccount.com",
+  "client_id": "110005179595366878413",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/emergency-notifier%40mu-app-d2579.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

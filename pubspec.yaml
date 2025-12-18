@@ -1,0 +1,52 @@
+name: my_app
+description: "A new Flutter project."
+publish_to: 'none' 
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.7.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_maps_flutter: ^2.5.3
+  cupertino_icons: ^1.0.8
+  url_launcher: ^6.2.10
+  flutter_map: ^8.2.2
+  geolocator: ^12.0.0
+  geocoding: ^3.0.0
+  fluttertoast: ^8.2.14
+  vibration: ^3.1.4
+  flutter_ringtone_player: ^4.0.0
+  font_awesome_flutter: ^10.12.0
+  latlong2: ^0.9.1
+  intl: any
+  firebase_auth: ^5.7.0
+  cloud_firestore: ^5.6.12
+  firebase_messaging: ^15.2.10
+  firebase_core: ^3.15.2
+  firebase_database: ^11.3.10
+  shake: ^1.0.1
+  http: ^1.1.0
+  permission_handler: ^12.0.1
+  shared_preferences: ^2.3.2
+  speech_to_text: ^6.6.2
+  flutter_tts: ^4.0.2
+  provider: ^6.1.5+1
+  flutter_localizations:
+    sdk: flutter
+  share_plus: ^12.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+# هذا هو القسم الصحيح لإعدادات فلاتر
+flutter:
+  uses-material-design: true
+  generate: true # تم نقلها هنا لتفعيل الترجمة تلقائياً
+  assets:
+    # أضف مسارات الصور هنا إذا كان لديك صور
+    # - assets/images/
