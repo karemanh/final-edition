@@ -1,6 +1,6 @@
 name: my_app
 description: "A new Flutter project."
-publish_to: 'none' 
+publish_to: 'none'
 
 version: 1.0.0+1
 
@@ -10,43 +10,64 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  google_maps_flutter: ^2.5.3
+
+  # الحزم الأساسية
   cupertino_icons: ^1.0.8
-  url_launcher: ^6.2.10
-  flutter_map: ^8.2.2
-  geolocator: ^12.0.0
-  geocoding: ^3.0.0
-  fluttertoast: ^8.2.14
-  vibration: ^3.1.4
-  flutter_ringtone_player: ^4.0.0
-  font_awesome_flutter: ^10.12.0
-  latlong2: ^0.9.1
-  intl: any
-  firebase_auth: ^5.7.0
-  cloud_firestore: ^5.6.12
-  firebase_messaging: ^15.2.10
-  firebase_core: ^3.15.2
-  firebase_database: ^11.3.10
-  shake: ^1.0.1
-  http: ^1.1.0
+  google_fonts: ^6.2.1
+  flutter_svg: ^2.0.9
+  lottie: ^3.0.0
+  font_awesome_flutter: ^10.7.0
+
+  # الخرائط والموقع
+  flutter_map: ^7.0.0
+  latlong2: ^0.9.0
+  google_maps_flutter: ^2.3.0
+  geolocator: ^14.0.2
+  geocoding: ^4.0.0
+
+  # الفايربيز
+  firebase_core: ^4.2.1
+  cloud_firestore: ^6.1.0
+  firebase_auth: ^6.1.2
+  firebase_messaging: ^16.1.0
+  firebase_database: ^12.1.1
+
+  # ملفات وأذونات
+  file_picker: ^10.3.8
   permission_handler: ^12.0.1
   shared_preferences: ^2.3.2
-  speech_to_text: ^6.6.2
+
+  # صوت وإشعارات
+  audioplayers: ^6.5.1
+  flutter_ringtone_player: ^4.0.0
   flutter_tts: ^4.0.2
+  fluttertoast: ^9.0.0
+  vibration: ^3.1.4
+  speech_to_text: ^7.3.0
+
+  # الشبكات
+  http: ^1.1.0
+
+  # أدوات مساعدة
   provider: ^6.1.5+1
+  shake: ^3.0.0
+
+  # ترجمة ودعم اللغات
   flutter_localizations:
     sdk: flutter
+  intl: ^0.20.2
   share_plus: ^12.0.1
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
 
-# هذا هو القسم الصحيح لإعدادات فلاتر
 flutter:
   uses-material-design: true
-  generate: true # تم نقلها هنا لتفعيل الترجمة تلقائياً
+  generate: true
   assets:
-    # أضف مسارات الصور هنا إذا كان لديك صور
-    # - assets/images/
+    - assets/images/paramedic.png
+    - assets/images/map_background.png
+    - assets/images/shaild.png

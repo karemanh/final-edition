@@ -2,15 +2,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:my_app/scaffold.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_ringtone_player/flutter_ringtone_player.dart';
-import 'package:shake/shake.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart'; // مكتبة الخرائط
-import 'package:share_plus/share_plus.dart'; // مكتبة المشاركة
-import 'package:my_app/scaffold.dart';
+// مكتبة المشاركة
+ 
+
+
 // استيراد الوجبات والصفحات
-import '../widgets/emergency_tab.dart'; 
 
 class HomePage extends StatefulWidget {
   final String uid;
@@ -34,11 +33,18 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
   late AnimationController _pulseController;
   late Animation<double> _pulseAnim;
-  ShakeDetector? _shakeDetector;
+  // ShakeDetector تم إزالة
 
   Position? _currentPos;
   String _currentAddress = "جاري تحديد الموقع الحالي...";
   GoogleMapController? _mapController;
+
+  // قائمة الطوارئ - أرقام العائلة
+  final List<String> emergencyContacts = [
+    "+962770000001",
+    "+962770000002",
+    "+962770000003",
+  ];
 
   @override
   void initState() {
@@ -57,14 +63,14 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     });
 
     _initLocation();
-    _initShake();
+    // _initShake(); تم إزالة
   }
 
   @override
   void dispose() {
     _timer?.cancel();
     _pulseController.dispose();
-    _shakeDetector?.stopListening();
+    // ShakeDetector تم إزالة
     super.dispose();
   }
 
@@ -83,14 +89,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
       });
       _mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(position.latitude, position.longitude)));
     } catch (e) { debugPrint(e.toString()); }
-  }
-
-  void _initShake() {
-    if (!kIsWeb) {
-      _shakeDetector = ShakeDetector.autoStart(onPhoneShake: () {
-        if (!_sosActive) startSos(immediateSelection: true);
-      });
-    }
   }
 
   void startSos({bool immediateSelection = false}) {
@@ -124,12 +122,36 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     launchUrl(Uri.parse('tel:911'));
   }
 
-  void _shareLocation() async {
-    if (_currentPos != null) {
-      final String mapUrl = "https://www.google.com/maps/search/?api=1&query=${_currentPos!.latitude},${_currentPos!.longitude}";
-      await Share.share("🚨 نجدة: هذا موقعي الحالي للطوارئ:\n$mapUrl");
-    }
+  void _sendLocationToFamily() async {
+  if (_currentPos == null) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text("لم يتم تحديد الموقع بعد")),
+    );
+    return;
   }
+
+  final String message =
+      "🚨 نجدة: هذا موقعي الحالي للطوارئ:\n"
+      "https://www.google.com/maps/search/?api=1&query="
+      "${_currentPos!.latitude},${_currentPos!.longitude}";
+
+  try {
+    for (final phone in emergencyContacts) {
+      final Uri smsUri = Uri.parse(
+        "sms:$phone?body=${Uri.encodeComponent(message)}",
+      );
+      await launchUrl(smsUri);
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text("تم إرسال الموقع لجميع أفراد العائلة")),
+    );
+  } catch (e) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("خطأ أثناء الإرسال: $e")),
+    );
+  }
+}
 
   // -------------------- بناء الواجهة --------------------
 
@@ -181,12 +203,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
             // الأزرار الدائرية بالطول
             _buildCircularBtn(Icons.local_police, "الشرطة", Colors.blue, () => launchUrl(Uri.parse('tel:911'))),
             const SizedBox(height: 15),
-            _buildCircularBtn(Icons.people, "العائلة", Colors.green, () {
-              Navigator.push(context, MaterialPageRoute(builder: (context) => Scaffold(
-                appBar: AppBar(title: const Text("جهات اتصال الطوارئ"), backgroundColor: Colors.red[700]),
-                body: EmergencyTab(), 
-              )));
-            }),
+            _buildCircularBtn(Icons.people, "العائلة", Colors.green, _sendLocationToFamily),
             const SizedBox(height: 15),
             _buildCircularBtn(Icons.local_fire_department, "الدفاع المدني", Colors.orange, () => launchUrl(Uri.parse('tel:998'))),
 
@@ -261,7 +278,8 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                 ),
                 const SizedBox(height: 12),
                 ElevatedButton.icon(
-                  onPressed: _shareLocation,
+                 onPressed: _sendLocationToFamily,
+
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.red, foregroundColor: Colors.white,
                     minimumSize: const Size(double.infinity, 45),
@@ -278,7 +296,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     );
   }
 
-  // -------------------- نافذة الخيارات (نفس اللي بالصورة) --------------------
+  // -------------------- نافذة الخيارات --------------------
   void _showEmergencyOptions() {
     showModalBottomSheet(
       context: context,
@@ -322,7 +340,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                 onTap: () { Navigator.pop(context); _handleEmergency(); }),
               const SizedBox(height: 12),
 
-              // بطاقة حالة عادية (كما في الصورة - كانت متوسطة)
+              // بطاقة حالة عادية
               _buildModernOption(icon: Icons.info_outline, title: "حالة عادية ⚠️", subtitle: "غير مهددة للحياة - فتح دليل الإسعافات", color: Colors.orange, 
                 onTap: () { Navigator.pop(context); ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("جاري فتح الإسعافات..."))); }),
               const SizedBox(height: 20),
@@ -353,17 +371,4 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
       ),
     );
   }
-}
-@override
-Widget build(BuildContext context) {
-  // استبدل Scaffold بـ CustomScaffold ليفعل السكرول تلقائياً
-  return CustomScaffold( 
-    title: "الإعدادات", // الآن سيختفي الخط الأحمر تحت title
-    body: Column(
-      children: [
-         // محتويات صفحتك هنا
-         Text("ضع عناصرك هنا، السكرول سيعمل تلقائياً"),
-      ],
-    ),
-  );
 }

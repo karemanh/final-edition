@@ -3,7 +3,6 @@ import 'package:my_app/l10n/app_localizations.dart';
 import '../widgets/profile_tab.dart';
 import '../widgets/emergency_tab.dart';
 import '../widgets/stats_tab.dart';
-import 'package:my_app/scaffold.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});

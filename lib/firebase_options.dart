@@ -46,6 +46,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '1064198264689',
     projectId: 'mu-app-d2579',
     authDomain: 'mu-app-d2579.firebaseapp.com',
+    databaseURL: 'https://mu-app-d2579-default-rtdb.firebaseio.com',
     storageBucket: 'mu-app-d2579.firebasestorage.app',
     measurementId: 'G-9XCZ7HN64F',
   );
@@ -55,6 +56,7 @@ class DefaultFirebaseOptions {
     appId: '1:1064198264689:android:c3a24c05f44befb918c8d0',
     messagingSenderId: '1064198264689',
     projectId: 'mu-app-d2579',
+    databaseURL: 'https://mu-app-d2579-default-rtdb.firebaseio.com',
     storageBucket: 'mu-app-d2579.firebasestorage.app',
   );
 
@@ -63,6 +65,7 @@ class DefaultFirebaseOptions {
     appId: '1:1064198264689:ios:f47862b0fd3cc78c18c8d0',
     messagingSenderId: '1064198264689',
     projectId: 'mu-app-d2579',
+    databaseURL: 'https://mu-app-d2579-default-rtdb.firebaseio.com',
     storageBucket: 'mu-app-d2579.firebasestorage.app',
     iosBundleId: 'com.example.myApp',
   );
@@ -72,6 +75,7 @@ class DefaultFirebaseOptions {
     appId: '1:1064198264689:ios:f47862b0fd3cc78c18c8d0',
     messagingSenderId: '1064198264689',
     projectId: 'mu-app-d2579',
+    databaseURL: 'https://mu-app-d2579-default-rtdb.firebaseio.com',
     storageBucket: 'mu-app-d2579.firebasestorage.app',
     iosBundleId: 'com.example.myApp',
   );
@@ -82,6 +86,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '1064198264689',
     projectId: 'mu-app-d2579',
     authDomain: 'mu-app-d2579.firebaseapp.com',
+    databaseURL: 'https://mu-app-d2579-default-rtdb.firebaseio.com',
     storageBucket: 'mu-app-d2579.firebasestorage.app',
     measurementId: 'G-NESRCPV7L0',
   );
